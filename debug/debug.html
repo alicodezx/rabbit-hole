@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Rabbit Hole · Debug</title>
+  <link rel="stylesheet" href="debug.css">
+</head>
+<body>
+  <header>
+    <h1>Rabbit Hole <span>debug</span></h1>
+    <div class="controls">
+      <label><input type="checkbox" id="live" checked> Live refresh</label>
+      <button id="refresh" type="button">Refresh</button>
+      <button id="wipe" type="button" class="danger">Delete all data</button>
+    </div>
+  </header>
+  <p id="stats" class="stats"></p>
+
+  <section>
+    <h2>Sessions</h2>
+    <pre id="sessions"></pre>
+  </section>
+
+  <section>
+    <h2>Tab pointers</h2>
+    <pre id="tabs"></pre>
+  </section>
+
+  <section>
+    <h2>Recently closed tabs <small>(used to reattach restored tabs)</small></h2>
+    <pre id="closed"></pre>
+  </section>
+
+  <script type="module" src="debug.js"></script>
+</body>
+</html>

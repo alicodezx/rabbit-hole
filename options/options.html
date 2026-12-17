@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rabbit Hole · Settings</title>
+  <link rel="icon" href="../icons/icon16.png">
+  <link rel="stylesheet" href="../ui/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <img src="../icons/icon48.png" alt="" width="32" height="32">
+      <div>
+        <h1>Rabbit Hole settings</h1>
+        <p>Everything stays on this device. Nothing is ever sent anywhere.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="h-recording">
+      <div class="row">
+        <div>
+          <h2 id="h-recording">Recording</h2>
+          <p class="note">When paused, nothing is recorded, not even time spent. The toolbar icon shows <b>off</b>.</p>
+        </div>
+        <label class="switch">
+          <span id="rec-label">On</span>
+          <input type="checkbox" id="rec-toggle" role="switch" checked>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-exclude">
+      <h2 id="h-exclude">Excluded sites</h2>
+      <p class="note">Pages on these sites, and on their subdomains, are never recorded. A trail stops at an excluded page, and the next page you visit starts a new one.</p>
+      <form id="exclude-form" class="add-row" autocomplete="off">
+        <label for="exclude-input" class="visually-hidden">Site to exclude</label>
+        <input id="exclude-input" type="text" placeholder="e.g. mybank.com or mail.google.com" spellcheck="false">
+        <button type="submit" class="btn btn-primary">Exclude</button>
+      </form>
+      <p id="exclude-error" class="error" role="alert" hidden></p>
+      <ul id="exclude-list" class="site-list"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-auto">
+      <h2 id="h-auto">Auto-delete</h2>
+      <p class="note">Off by default. When on, trails with no activity for the chosen number of days are deleted. Rabbit Hole checks when the browser starts and about once an hour while you browse.</p>
+      <div class="auto-row">
+        <label class="check">
+          <input type="checkbox" id="auto-on">
+          Delete trails I haven't touched in
+        </label>
+        <input type="number" id="auto-days" min="1" max="3650" value="30" aria-label="Number of days">
+        <span>days</span>
+      </div>
+      <label class="check sub">
+        <input type="checkbox" id="auto-keep-starred" checked>
+        Never auto-delete starred trails
+      </label>
+      <p id="auto-status" class="status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="h-data">
+      <h2 id="h-data">Your data</h2>
+      <p id="data-stats" class="note"></p>
+      <div id="wipe-area">
+        <button type="button" id="wipe" class="btn danger-outline">Delete all data…</button>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <a href="../map/map.html">Open the map</a>
+      <span aria-hidden="true">·</span>
+      <a href="../debug/debug.html">Debug view</a>
+    </footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

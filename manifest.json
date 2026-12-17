@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Rabbit Hole",
+  "version": "1.0.0",
+  "description": "Records how you move through the web and shows each browsing session as a tree. All data stays on your device.",
+  "minimum_chrome_version": "110",
+  "incognito": "not_allowed",
+  "permissions": [
+    "webNavigation",
+    "tabs",
+    "storage",
+    "unlimitedStorage",
+    "favicon"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "Rabbit Hole",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,118 @@
+/* Shared design tokens for every Rabbit Hole page. Light by default, dark when the OS is dark. */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f6f4;
+  --surface: #ffffff;
+  --surface-2: #f1efec;
+  --text: #1c1917;
+  --muted: #6f6761;
+  --faint: #a8a29e;
+  --border: #e6e2de;
+  --accent: #c2410c;
+  --accent-text: #ffffff;
+  --accent-soft: #fdeee3;
+  --mark: #fcd3ad;
+  --focus: #ea580c;
+  --danger: #b91c1c;
+  --radius: 8px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171412;
+    --surface: #211d1a;
+    --surface-2: #2a2522;
+    --text: #ece8e4;
+    --muted: #a69e97;
+    --faint: #6f6761;
+    --border: #36302c;
+    --accent: #fb923c;
+    --accent-text: #1c1310;
+    --accent-soft: rgba(251, 146, 60, 0.14);
+    --mark: rgba(251, 146, 60, 0.32);
+    --focus: #fdba74;
+    --danger: #f87171;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* The hidden attribute always wins over component display rules. */
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+button { font: inherit; color: inherit; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--faint); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+.btn-primary:hover { filter: brightness(1.06); border-color: var(--accent); }
+
+/* Toggle switch built on a checkbox */
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+.switch input {
+  appearance: none;
+  margin: 0;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+  background: var(--border);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+.switch input:checked { background: var(--accent); }
+.switch input:checked::after { transform: translateX(12px); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,9 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# If Playwright is ever installed locally for the tests
+node_modules/

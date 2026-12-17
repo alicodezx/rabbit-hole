@@ -1,0 +1,103 @@
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 24px 60px;
+}
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.page-head img { border-radius: 7px; }
+.page-head h1 { margin: 0; font-size: 22px; }
+.page-head p { margin: 2px 0 0; color: var(--muted); }
+
+.card {
+  margin-bottom: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.card h2 { margin: 0 0 4px; font-size: 15px; }
+.note { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.row .note { margin: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+input[type="text"], input[type="number"] {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+input[type="text"]:focus, input[type="number"]:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+
+.add-row { display: flex; gap: 8px; }
+.add-row input { flex: 1; }
+.error { margin: 8px 0 0; color: var(--danger); font-size: 13px; }
+
+.site-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.site-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+}
+.site-list .site { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.site-list .site small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.site-list .empty { color: var(--muted); font-size: 13px; border-top: 0; }
+.btn.small { padding: 4px 10px; font-size: 12.5px; }
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.link-btn:hover { color: var(--text); background: var(--surface-2); }
+
+.auto-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.auto-row input[type="number"] { width: 80px; }
+.check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.check.sub { margin-top: 10px; color: var(--muted); font-size: 13px; }
+.status { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); min-height: 1em; }
+
+.danger-outline { color: var(--danger); }
+.danger-outline:hover { border-color: var(--danger); }
+.confirm-box {
+  padding: 14px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--danger) 7%, var(--surface));
+}
+.confirm-box p { margin: 0 0 10px; font-size: 13.5px; }
+.confirm-actions { display: flex; gap: 8px; }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(1.08); border-color: var(--danger); }
+
+.page-foot { margin-top: 24px; font-size: 13px; color: var(--muted); display: flex; gap: 8px; }
+.page-foot a { color: var(--muted); }
+.page-foot a:hover { color: var(--text); }
+
+.confirm-box.inline { display: block; padding: 10px 12px; color: var(--text); }
